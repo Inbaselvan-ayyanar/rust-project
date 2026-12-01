@@ -1,0 +1,7 @@
+target/
+.git/
+.env
+.env.local
+.fastembed_cache/
+.cargo/
+*.md

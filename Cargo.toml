@@ -1,0 +1,98 @@
+﻿[package]
+name = "proj1"
+version = "0.1.0"
+edition = "2021"
+default-run = "proj1"
+
+[[bin]]
+name = "proj1"
+path = "src/main.rs"
+
+[[bin]]
+name = "test_github"
+path = "src/bin/test_github.rs"
+
+[[bin]]
+name = "download_model"
+path = "src/bin/download_model.rs"
+
+[lib]
+name = "proj1"
+path = "src/lib.rs"
+
+[dependencies]
+# ── Web framework ────────────────────────────────────────────────────────────
+axum                = { version = "0.7", features = ["macros"] }
+axum-extra          = { version = "0.9", features = ["typed-header"] }
+tower               = { version = "0.4" }
+tower-http          = { version = "0.5", features = ["cors", "trace", "request-id", "util"] }
+
+# ── Async runtime ────────────────────────────────────────────────────────────
+tokio               = { version = "1", features = ["full"] }
+
+# ── Database (PostgreSQL) ────────────────────────────────────────────────────
+sqlx                = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "migrate", "macros"] }
+
+# ── Redis ────────────────────────────────────────────────────────────────────
+deadpool-redis      = { version = "0.18" }
+redis               = { version = "0.27", features = ["tokio-comp"] }
+
+# ── Qdrant ───────────────────────────────────────────────────────────────────
+qdrant-client       = { version = "1.13" }
+
+# ── Serialisation ────────────────────────────────────────────────────────────
+serde               = { version = "1", features = ["derive"] }
+serde_json          = { version = "1" }
+base64              = { version = "0.22" }
+
+# ── Config / environment ─────────────────────────────────────────────────────
+dotenvy             = { version = "0.15" }
+config              = { version = "0.14", features = ["toml"] }
+
+# ── Error handling ───────────────────────────────────────────────────────────
+thiserror           = { version = "2" }
+anyhow              = { version = "1" }
+
+# ── Logging / tracing ────────────────────────────────────────────────────────
+tracing             = { version = "0.1" }
+tracing-subscriber  = { version = "0.3", features = ["env-filter", "json"] }
+
+# ── IDs & time ───────────────────────────────────────────────────────────────
+uuid                = { version = "1", features = ["v4", "serde"] }
+chrono              = { version = "0.4", features = ["serde"] }
+
+# ── Validation ───────────────────────────────────────────────────────────────
+validator           = { version = "0.19", features = ["derive"] }
+
+# ── Embeddings ───────────────────────────────────────────────────────────────
+# Pure-Rust inference via Candle (no ONNX Runtime dependency).
+candle-core         = { version = "0.8.4" }
+candle-nn           = { version = "0.8.4" }
+candle-transformers = { version = "0.8.4" }
+hf-hub              = { version = "0.4" }
+tokenizers          = { version = "0.21", default-features = false, features = ["onig"] }
+
+# ── HTTP client (GitHub API + LLM) ───────────────────────────────────────────
+reqwest             = { version = "0.12", features = ["json", "stream"] }
+
+# ── Auth (Phase 6 — declared now, used later) ────────────────────────────────
+argon2              = { version = "0.5" }
+jsonwebtoken        = { version = "9" }
+
+
+
+# ── API Documentation ─────────────────────────────────────────────────────────
+utoipa              = { version = "4", features = ["axum_extras", "chrono", "uuid"] }
+utoipa-swagger-ui   = { version = "7", features = ["axum"] }
+
+# ── Async utilities ──────────────────────────────────────────────────────────
+futures             = { version = "0.3" }
+async-trait         = { version = "0.1" }
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3
+lto       = false
+codegen-units = 8

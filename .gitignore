@@ -1,0 +1,10 @@
+/target
+
+# Environment variables — never commit these
+.env
+.env.local
+.env.production
+
+# FastEmbed / candle model cache — downloaded on first run
+.fastembed_cache/
+.model_cache/
